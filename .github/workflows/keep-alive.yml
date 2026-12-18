@@ -1,0 +1,15 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 2 */3 * *' # ทำงานอัตโนมัติทุก 3 วัน เวลา 09:00 น. (เวลาไทย)
+  workflow_dispatch:       # เปิดปุ่มให้กดทดสอบรันเองได้ทันที
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        run: |
+          curl -f -s "https://cyhkqbzffhuwnmynsduu.supabase.co/rest/v1/sar_records?select=year&limit=1" \
+            -H "apikey: sb_publishable_SkYorChF9ZRPnZwfk_7BQA_VseW8MXR"
